@@ -336,21 +336,32 @@ function HomeHero() {
         <img src={`${ASSET}/mobile-right-bottom.webp`} alt="" />
       </div>
       {butterflies.map((number, index) => (
-        <img
+        <span
           key={number}
-          className={`hero-butterfly butterfly-${index + 1}`}
-          src={`${ASSET}/butterfly-${number}.webp`}
-          alt=""
+          className={`hero-butterfly butterfly-${index + 1} butterfly-flight-${(index % 3) + 1}`}
           aria-hidden="true"
-        />
+        >
+          <img
+            className="butterfly-wings"
+            src={`${ASSET}/butterfly-${number}.webp`}
+            alt=""
+          />
+        </span>
       ))}
       <div className="hero-content">
-        <img className="home-logo" src={`${ASSET}/logo.webp`} alt="DEBONAIR" />
         <ParchmentLink href={RESERVE_URL} external>
           Reserve Now
         </ParchmentLink>
       </div>
     </section>
+  );
+}
+
+function HomeLogoBar() {
+  return (
+    <div className="home-logo-bar">
+      <img className="home-logo" src={`${ASSET}/logo.webp`} alt="DEBONAIR" />
+    </div>
   );
 }
 
@@ -443,6 +454,8 @@ function FeaturedEvents() {
 }
 
 function PrivateShowcase() {
+  const butterflies = [2, 4, 5, 7, 8];
+
   return (
     <section className="private-showcase">
       <picture className="private-center-art" aria-hidden="true">
@@ -466,6 +479,19 @@ function PrivateShowcase() {
         />
         <img src={`${ASSET}/private-right.webp`} alt="" />
       </picture>
+      {butterflies.map((number, index) => (
+        <span
+          key={number}
+          className={`private-butterfly private-butterfly-${index + 1} butterfly-flight-${(index % 3) + 1}`}
+          aria-hidden="true"
+        >
+          <img
+            className="butterfly-wings"
+            src={`${ASSET}/butterfly-${number}.webp`}
+            alt=""
+          />
+        </span>
+      ))}
       <div className="private-copy">
         <h2>Private Events</h2>
         <ParchmentLink href="/private-events">Book an event with us</ParchmentLink>
@@ -479,6 +505,7 @@ export function HomePage() {
   return (
     <>
       <main>
+        <HomeLogoBar />
         <HomeHero />
         <HomeIntro />
         <GardenLinks />
