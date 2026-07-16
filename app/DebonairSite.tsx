@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 
-const ASSET = "/debonair";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ASSET = `${BASE_PATH}/debonair`;
+const internalHref = (href: string) => `${BASE_PATH}${href}`;
 const RESERVE_URL =
   "https://www.opentable.com/restref/client/?restref=1324618&lang=en-US&ot_source=Restaurant%20website";
 
@@ -121,7 +123,7 @@ function Header({ active }: { active?: string }) {
 
   return (
     <header className="site-header">
-      <a href="/" aria-label="Debonair Orlando home">
+      <a href={internalHref("/")} aria-label="Debonair Orlando home">
         <img className="header-logo" src={`${ASSET}/logo.webp`} alt="DEBONAIR" />
       </a>
       <button
@@ -139,7 +141,7 @@ function Header({ active }: { active?: string }) {
         {primaryNav.map(([label, href]) => (
           <a
             key={href}
-            href={href}
+            href={internalHref(href)}
             className={active === href.slice(1) ? "active" : ""}
             onClick={() => setOpen(false)}
           >
@@ -163,7 +165,7 @@ function Footer({ onMessage }: { onMessage: (message: string) => void }) {
     <footer className="site-footer">
       <nav className="footer-nav" aria-label="Footer navigation">
         {footerNav.map(([label, href]) => (
-          <a href={href} key={href}>
+          <a href={internalHref(href)} key={href}>
             {label}
           </a>
         ))}
@@ -205,7 +207,7 @@ function Footer({ onMessage }: { onMessage: (message: string) => void }) {
         <div className="legal-links">
           <span>© 2024, Debonair Supper Club</span>
           {legalNav.map(([label, href]) => (
-            <a href={href} key={href}>
+            <a href={internalHref(href)} key={href}>
               {label}
             </a>
           ))}
@@ -304,7 +306,7 @@ function ParchmentLink({
   return (
     <a
       className="parchment-button"
-      href={href}
+      href={external ? href : internalHref(href)}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
     >
@@ -673,7 +675,7 @@ function ContactPage({ onMessage }: { onMessage: (message: string) => void }) {
             Let’s craft an event as unique as you—fill out the form to get started
             on your journey with us.
           </p>
-          <a href="/private-events">Reserve Your Date →</a>
+          <a href={internalHref("/private-events")}>Reserve Your Date →</a>
         </div>
       </div>
       <iframe

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: {
     default: "Debonair Orlando",
@@ -9,8 +11,8 @@ export const metadata: Metadata = {
   description:
     "Debonair Supper Club in Downtown Orlando—immersive dining, entertainment, private events, and unforgettable celebrations.",
   icons: {
-    icon: "/debonair/favicon.ico",
-    shortcut: "/debonair/favicon.ico",
+    icon: `${BASE_PATH}/debonair/favicon.ico`,
+    shortcut: `${BASE_PATH}/debonair/favicon.ico`,
   },
   openGraph: {
     title: "Debonair Orlando",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og.png",
+        url: `${BASE_PATH}/og.png`,
         width: 1536,
         height: 1024,
         alt: "Debonair Supper Club Orlando",
