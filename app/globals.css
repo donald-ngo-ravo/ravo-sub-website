@@ -161,8 +161,16 @@ textarea:focus-visible {
   width: 100%;
 }
 
+.home-logo-bar {
+  align-items: center;
+  background: #000;
+  display: flex;
+  height: 168px;
+  justify-content: center;
+}
+
 .home-hero {
-  align-items: flex-start;
+  align-items: center;
   background: #000;
   display: flex;
   justify-content: center;
@@ -197,8 +205,9 @@ textarea:focus-visible {
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 56px;
-  padding: 24px 24px 90px;
+  justify-content: center;
+  min-height: inherit;
+  padding: 24px;
   position: relative;
   text-align: center;
   width: min(720px, 90vw);
@@ -226,6 +235,38 @@ textarea:focus-visible {
 
 .parchment-button:hover {
   transform: translateY(-3px);
+}
+
+.hero-content > .parchment-button {
+  animation: reserve-button-float 2.8s ease-in-out infinite;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.32),
+    0 0 0 rgba(227, 193, 127, 0);
+  will-change: transform, box-shadow;
+}
+
+.hero-content > .parchment-button:hover,
+.hero-content > .parchment-button:focus-visible {
+  animation-play-state: paused;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(227, 193, 127, 0.58);
+  transform: translateY(-4px) scale(1.04);
+}
+
+@keyframes reserve-button-float {
+  0%, 100% {
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.32),
+      0 0 0 rgba(227, 193, 127, 0);
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.4),
+      0 0 24px rgba(227, 193, 127, 0.5);
+    transform: translateY(-9px) scale(1.035);
+  }
 }
 
 .home-intro {
@@ -260,24 +301,64 @@ textarea:focus-visible {
 }
 
 .hero-butterfly {
-  animation: drift 5s ease-in-out infinite alternate;
   pointer-events: none;
   position: absolute;
+  transform-origin: center;
+  will-change: transform;
   width: 42px;
   z-index: 25;
 }
 
-.butterfly-1 { left: 12%; top: 22%; }
-.butterfly-2 { right: 17%; top: 19%; animation-delay: -1.7s; }
-.butterfly-3 { left: 28%; top: 35%; animation-delay: -3s; width: 28px; }
-.butterfly-4 { right: 30%; top: 40%; animation-delay: -0.8s; width: 34px; }
-.butterfly-5 { left: 20%; top: 49%; animation-delay: -2.1s; width: 30px; }
-.butterfly-6 { right: 12%; top: 57%; animation-delay: -4s; width: 38px; }
-.butterfly-7 { left: 44%; top: 61%; animation-delay: -1.2s; width: 26px; }
+.butterfly-wings {
+  animation: butterfly-flap var(--flap-duration, 0.32s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--flap-delay, 0s) infinite alternate;
+  display: block;
+  height: auto;
+  transform-origin: center;
+  will-change: transform;
+  width: 100%;
+}
 
-@keyframes drift {
-  from { transform: translate3d(-5px, 7px, 0) rotate(-4deg); }
-  to { transform: translate3d(11px, -9px, 0) rotate(8deg); }
+.butterfly-1 { left: 12%; top: 22%; --flap-duration: 0.29s; }
+.butterfly-2 { right: 17%; top: 19%; animation-delay: -1.7s; --flap-delay: -0.16s; --flap-duration: 0.34s; }
+.butterfly-3 { left: 28%; top: 35%; animation-delay: -3s; width: 28px; --flap-delay: -0.08s; --flap-duration: 0.26s; }
+.butterfly-4 { right: 30%; top: 40%; animation-delay: -0.8s; width: 34px; --flap-delay: -0.22s; --flap-duration: 0.37s; }
+.butterfly-5 { left: 20%; top: 49%; animation-delay: -2.1s; width: 30px; --flap-delay: -0.12s; --flap-duration: 0.3s; }
+.butterfly-6 { right: 12%; top: 57%; animation-delay: -4s; width: 38px; --flap-delay: -0.25s; --flap-duration: 0.35s; }
+.butterfly-7 { left: 44%; top: 61%; animation-delay: -1.2s; width: 26px; --flap-delay: -0.18s; --flap-duration: 0.27s; }
+
+.butterfly-flight-1 {
+  animation: butterfly-flight-1 7.4s ease-in-out infinite;
+}
+
+.butterfly-flight-2 {
+  animation: butterfly-flight-2 9.1s ease-in-out infinite;
+}
+
+.butterfly-flight-3 {
+  animation: butterfly-flight-3 6.6s ease-in-out infinite;
+}
+
+@keyframes butterfly-flight-1 {
+  0%, 100% { transform: translate3d(-8px, 7px, 0) rotate(-7deg) scale(0.96); }
+  35% { transform: translate3d(20px, -22px, 0) rotate(9deg) scale(1.08); }
+  70% { transform: translate3d(38px, 3px, 0) rotate(-2deg) scale(1); }
+}
+
+@keyframes butterfly-flight-2 {
+  0%, 100% { transform: translate3d(9px, -5px, 0) rotate(8deg) scale(1); }
+  42% { transform: translate3d(-27px, 17px, 0) rotate(-11deg) scale(0.93); }
+  76% { transform: translate3d(-7px, -24px, 0) rotate(4deg) scale(1.07); }
+}
+
+@keyframes butterfly-flight-3 {
+  0%, 100% { transform: translate3d(-5px, 12px, 0) rotate(-3deg) scale(0.94); }
+  32% { transform: translate3d(13px, -18px, 0) rotate(12deg) scale(1.06); }
+  68% { transform: translate3d(-22px, -7px, 0) rotate(-9deg) scale(1); }
+}
+
+@keyframes butterfly-flap {
+  from { transform: perspective(80px) rotateY(0deg) scaleX(1) scaleY(1); }
+  to { transform: perspective(80px) rotateY(42deg) scaleX(0.56) scaleY(1.06); }
 }
 
 .garden-links {
@@ -437,9 +518,29 @@ textarea:focus-visible {
 
 .private-copy h2 {
   color: var(--gold);
-  font-size: clamp(58px, 7vw, 92px);
+  font-size: clamp(46.8px, 5.65vw, 74.3px);
   margin: 0;
 }
+
+.private-copy .parchment-button {
+  font-size: 22.8px;
+  padding: 17.1px 26.6px 14.25px;
+}
+
+.private-butterfly {
+  pointer-events: none;
+  position: absolute;
+  transform-origin: center;
+  will-change: transform;
+  width: 42px;
+  z-index: 4;
+}
+
+.private-butterfly-1 { left: 8%; top: 15%; animation-delay: -2.8s; --flap-delay: -0.2s; --flap-duration: 0.31s; }
+.private-butterfly-2 { right: 11%; top: 22%; animation-delay: -4.6s; width: 34px; --flap-delay: -0.11s; --flap-duration: 0.36s; }
+.private-butterfly-3 { left: 16%; top: 57%; animation-delay: -1.4s; width: 30px; --flap-delay: -0.27s; --flap-duration: 0.28s; }
+.private-butterfly-4 { right: 19%; top: 61%; animation-delay: -5.2s; width: 38px; --flap-delay: -0.15s; --flap-duration: 0.34s; }
+.private-butterfly-5 { bottom: 11%; left: 48%; animation-delay: -3.5s; width: 28px; --flap-delay: -0.06s; --flap-duration: 0.3s; }
 
 .site-footer {
   background: #020202;
@@ -1129,6 +1230,10 @@ textarea:focus-visible {
     min-height: 930px;
   }
 
+  .home-logo-bar {
+    height: 150px;
+  }
+
   .hero-desktop-art {
     display: none;
   }
@@ -1138,10 +1243,9 @@ textarea:focus-visible {
   }
 
   .hero-content {
-    gap: 0;
-    height: 100%;
-    justify-content: flex-start;
-    padding: 18px 18px 48px;
+    height: auto;
+    justify-content: center;
+    padding: 18px;
   }
 
   .home-logo {
@@ -1149,7 +1253,7 @@ textarea:focus-visible {
   }
 
   .hero-content > .parchment-button {
-    margin-top: 76px;
+    margin-top: 0;
   }
 
   .home-intro {
@@ -1218,8 +1322,23 @@ textarea:focus-visible {
   }
 
   .private-copy h2 {
-    font-size: 58px;
+    font-size: 46.8px;
   }
+
+  .private-copy .parchment-button {
+    font-size: 19px;
+    padding: 14.25px 18.05px 11.4px;
+  }
+
+  .private-butterfly {
+    width: 29px;
+  }
+
+  .private-butterfly-1 { left: 6%; top: 18%; }
+  .private-butterfly-2 { right: 8%; top: 29%; width: 24px; }
+  .private-butterfly-3 { left: 9%; top: 66%; width: 23px; }
+  .private-butterfly-4 { right: 10%; top: 68%; width: 28px; }
+  .private-butterfly-5 { bottom: 8%; left: 48%; width: 21px; }
 
   .footer-nav {
     align-items: center;
