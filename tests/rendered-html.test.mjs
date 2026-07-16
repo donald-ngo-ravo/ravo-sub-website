@@ -37,10 +37,6 @@ test("server-renders the Debonair homepage", async () => {
 });
 
 test("includes every recreated route and the social card", async () => {
-  const routeSource = await readFile(
-    new URL("../app/[slug]/page.tsx", import.meta.url),
-    "utf8",
-  );
   const expectedRoutes = [
     "menus",
     "events",
@@ -57,7 +53,11 @@ test("includes every recreated route and the social card", async () => {
   ];
 
   for (const route of expectedRoutes) {
-    assert.match(routeSource, new RegExp(`"${route}"`));
+    const routeSource = await readFile(
+      new URL(`../app/${route}/page.tsx`, import.meta.url),
+      "utf8",
+    );
+    assert.match(routeSource, new RegExp(`slug="${route}"`));
   }
 
   await access(new URL("../public/og.png", import.meta.url));

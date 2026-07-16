@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Maragsa";
-  src: url("/debonair/maragsa-display.otf") format("opentype");
+  src: url("../debonair/maragsa-display.otf") format("opentype");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Debonair Sans";
-  src: url("/debonair/sans.woff2") format("woff2");
+  src: url("../debonair/sans.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -211,7 +211,7 @@ textarea:focus-visible {
 }
 
 .parchment-button {
-  background: url("/debonair/button-bg.jpg") center / cover;
+  background: url("../debonair/button-bg.jpg") center / cover;
   border: 1px solid rgba(255, 233, 184, 0.65);
   border-radius: 8px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
@@ -634,7 +634,7 @@ textarea:focus-visible {
 }
 
 .menus-page {
-  background: #030303 url("/debonair/menus-bg.webp") center / cover fixed;
+  background: #030303 url("../debonair/menus-bg.webp") center / cover fixed;
   min-height: 100vh;
   padding: 36px 24px 90px;
   text-align: center;
@@ -674,7 +674,7 @@ textarea:focus-visible {
 
 .menu-grid a {
   align-items: center;
-  background: url("/debonair/button-bg.jpg") center / cover;
+  background: url("../debonair/button-bg.jpg") center / cover;
   border-radius: 5px;
   color: #110e09;
   display: flex;
@@ -774,7 +774,7 @@ textarea:focus-visible {
 
 .about-page {
   background:
-    url("/debonair/gate-7.jpg") center top / 100% auto no-repeat,
+    url("../debonair/gate-7.jpg") center top / 100% auto no-repeat,
     #020202;
 }
 
@@ -827,7 +827,7 @@ textarea:focus-visible {
 
 .botanical-page {
   background:
-    url("/debonair/gate-7.jpg") center top / cover fixed,
+    url("../debonair/gate-7.jpg") center top / cover fixed,
     #020202;
 }
 
@@ -913,7 +913,7 @@ textarea:focus-visible {
 }
 
 .callout a {
-  background: url("/debonair/button-bg.jpg") center / cover;
+  background: url("../debonair/button-bg.jpg") center / cover;
   border-radius: 6px;
   color: #050505;
   display: inline-block;
@@ -923,7 +923,7 @@ textarea:focus-visible {
 }
 
 .gold-panel {
-  background: url("/debonair/gold-bg.webp") center / cover;
+  background: url("../debonair/gold-bg.webp") center / cover;
   border-radius: 12px;
   color: #17130c;
   padding: 38px;
@@ -960,7 +960,7 @@ textarea:focus-visible {
 }
 
 .influencers-page {
-  background: #020202 url("/debonair/influence.png") center / cover no-repeat;
+  background: #020202 url("../debonair/influence.png") center / cover no-repeat;
 }
 
 .form-wrap {
@@ -989,8 +989,8 @@ textarea:focus-visible {
 
 .join-page {
   background:
-    url("/debonair/join-bg-2.png") left center / 50% auto no-repeat,
-    url("/debonair/join-bg-1.png") right center / 50% auto no-repeat,
+    url("../debonair/join-bg-2.png") left center / 50% auto no-repeat,
+    url("../debonair/join-bg-1.png") right center / 50% auto no-repeat,
     #020202;
 }
 
@@ -1336,7 +1336,7 @@ textarea:focus-visible {
 
   .join-page {
     background:
-      url("/debonair/join-bg-2.png") left center / cover no-repeat,
+      url("../debonair/join-bg-2.png") left center / cover no-repeat,
       #020202;
   }
 
