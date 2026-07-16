@@ -347,16 +347,23 @@ function HomeHero() {
         <ParchmentLink href={RESERVE_URL} external>
           Reserve Now
         </ParchmentLink>
-        <div className="hero-copy">
-          <p className="hero-kicker">Debonair Supper Club</p>
-          <p className="hero-kicker">A Place For Celebrations</p>
-          <p>
-            Born out of a deep passion for bringing people together, celebrating
-            artistry, and delivering unforgettable entertainment, all woven into
-            an immersive dining experience.
-          </p>
-        </div>
       </div>
+    </section>
+  );
+}
+
+function HomeIntro() {
+  return (
+    <section className="home-intro">
+      <h2>
+        <span>Debonair Supper Club</span>
+        <span>A Place For Celebrations</span>
+      </h2>
+      <p>
+        Born out of a deep passion for bringing people together, celebrating
+        artistry, and delivering unforgettable entertainment, all woven into an
+        immersive dining experience.
+      </p>
     </section>
   );
 }
@@ -471,6 +478,7 @@ export function HomePage() {
     <>
       <main>
         <HomeHero />
+        <HomeIntro />
         <GardenLinks />
         <FeaturedEvents />
         <PrivateShowcase />

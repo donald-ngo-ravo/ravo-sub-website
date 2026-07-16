@@ -228,21 +228,35 @@ textarea:focus-visible {
   transform: translateY(-3px);
 }
 
-.hero-copy {
-  color: var(--cream);
+.home-intro {
+  align-items: center;
+  background: #000;
+  color: var(--gold);
+  display: flex;
+  flex-direction: column;
   font-family: "Maragsa", Georgia, serif;
-  font-size: clamp(20px, 2.1vw, 30px);
-  line-height: 1.25;
-  max-width: 710px;
+  justify-content: center;
+  min-height: 384px;
+  padding: 66px 10vw 58px;
+  text-align: center;
   text-wrap: balance;
 }
 
-.hero-copy p:last-child {
-  margin-top: 30px;
+.home-intro h2 {
+  font-size: clamp(34px, 2.35vw, 48px);
+  line-height: 1.03;
+  margin: 0;
 }
 
-.hero-kicker {
-  margin-bottom: 0;
+.home-intro h2 span {
+  display: block;
+}
+
+.home-intro p {
+  font-size: clamp(27px, 2vw, 41px);
+  line-height: 1.23;
+  margin: 52px auto 0;
+  max-width: 1540px;
 }
 
 .hero-butterfly {
@@ -1138,14 +1152,19 @@ textarea:focus-visible {
     margin-top: 76px;
   }
 
-  .hero-copy {
-    font-size: 20px;
-    line-height: 1.18;
-    margin-top: 92px;
+  .home-intro {
+    min-height: 390px;
+    padding: 58px 24px 54px;
   }
 
-  .hero-copy p:last-child {
-    margin-top: 34px;
+  .home-intro h2 {
+    font-size: 33px;
+  }
+
+  .home-intro p {
+    font-size: 24px;
+    line-height: 1.25;
+    margin-top: 44px;
   }
 
   .parchment-button {
